@@ -1,5 +1,5 @@
-const CACHE = 'jbl-store-v1';
-const ASSETS = ['./index.html', './data/products.json'];
+const CACHE = 'jbl-store-v2';
+const ASSETS = ['./index.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -24,6 +24,8 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   if (e.request.url.indexOf(self.location.origin) !== 0) return;
+  // Stock must come from the network; never sell from an offline snapshot.
+  if (new URL(e.request.url).pathname === '/data/products.json') return;
   e.respondWith(
     fetch(e.request).then(function (response) {
       var clone = response.clone();
